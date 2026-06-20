@@ -7,8 +7,8 @@ page:
 seo:
   title: "从信使到通路：信号转导发现史的认识论解剖"
   description: "一门关于细胞信号转导发现史、实验逻辑、通路数据库与 RNA-seq 富集分析局限的课程讲义。"
-  image: "http://localhost:8080/assets/og-image.jpg"
-  url: "http://localhost:8080/"
+  image: "https://quanxquan.github.io/signal-transduction-course-page/signal-transduction-history/assets/og-image.jpg"
+  url: "https://quanxquan.github.io/signal-transduction-course-page/signal-transduction-history/"
 
 quotes:
   opening:
