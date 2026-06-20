@@ -1,0 +1,19 @@
+page:
+  title: "从信使到通路：信号转导发现史"
+  badge: "CELL SIGNALING HISTORY"
+  hero_title: "从信使到通路<br>信号转导发现史的认识论解剖"
+  subtitle: "用七次诺贝尔奖串起细胞如何感知外界、科学家如何让不可见分子显形，以及 RNA-seq 通路富集为何只能作为假设生成器。"
+
+seo:
+  title: "从信使到通路：信号转导发现史的认识论解剖"
+  description: "一门关于细胞信号转导发现史、实验逻辑、通路数据库与 RNA-seq 富集分析局限的课程讲义。"
+  image: "http://localhost:8080/assets/og-image.jpg"
+  url: "http://localhost:8080/"
+
+quotes:
+  opening:
+    text: "教科书上的每一个箭头，背后都有一次精妙的推理。学习信号通路，不只是背分子名，而是理解证据如何把黑箱拆开。"
+  closing:
+    text: >
+      每一条通路背后，都有一个证据的层级结构。<br>
+      能分辨直接实验、专家重构与间接投影，才不会被漂亮的通路图和富集结果误导。

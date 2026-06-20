@@ -9,7 +9,7 @@
 # ---------------------------------------------------
 page:
   lang: zh-TW
-  favicon: "https://deanlin.net/images/favicon.png"
+  favicon: ""
   title: "課程標題示意 — 從主題介紹到實作應用"
   badge: "課程分類示意 · 主題標籤示意"
   # hero_title 支援 <br> 換行
@@ -20,6 +20,7 @@ page:
 # 講者資訊
 # ---------------------------------------------------
 instructor:
+  show: false
   name: "示意講師名稱 Example Instructor"
   tagline: "講師職稱示意 · 專長領域示意 · 教學特色示意"
   bio: >
@@ -32,23 +33,23 @@ instructor:
   # stats：text 支援 **粗體** 等 inline markdown
   stats:
     - text: "📚 代表作品或經歷 **X** 項"
-      url: "https://www.tenlong.com.tw/products/9786264142083"
+      url: "https://example.com/portfolio"
     - text: "🎤 累積授課或分享 **X** 場"
-      url: "https://www.youtube.com/@dlcorner"
+      url: "https://example.com/talks"
     - text: "✍️ 發表內容或文章 **X** 篇"
-      url: "https://medium.com/@dean-lin"
+      url: "https://example.com/articles"
   # 支援平台：Medium, Facebook, Threads, YouTube, GitHub, LinkedIn, Email
   socials:
     - platform: "Medium"
-      url: "https://medium.com/@dean-lin"
+      url: "https://example.com/medium"
     - platform: "Facebook"
-      url: "https://www.facebook.com/deanlinbao"
+      url: "https://example.com/facebook"
     - platform: "Threads"
-      url: "https://www.threads.com/@deanlin5288"
+      url: "https://example.com/threads"
     - platform: "YouTube"
-      url: "https://www.youtube.com/@dlcorner"
+      url: "https://example.com/youtube"
     - platform: "GitHub"
-      url: "https://github.com/dean9703111"
+      url: "https://example.com/github"
     # - platform: "LinkedIn"
     #   url: "https://linkedin.com/in/..."
     # - platform: "Email"
@@ -81,10 +82,10 @@ quotes:
 # 頁尾
 # ---------------------------------------------------
 footer:
-  cta: "這裡可放頁尾 CTA 示意，例如追蹤社群、加入社群或查看更多相關課程"
+  cta: "這裡可放頁尾 CTA 示意，例如查看相關課程或延伸資料"
   copyright: "© 可以放自己的名字"
   # show_socials: true 會在 footer 重複顯示社群連結
-  show_socials: true
+  show_socials: false
 
 # ---------------------------------------------------
 # SEO / Open Graph

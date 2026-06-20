@@ -657,14 +657,20 @@ function stripInlineMarkdown(text) {
 
 // ─── HTML generators ───
 
-function buildTocItems(sections) {
+function hasInstructor(cfg) {
+  return cfg.instructor?.show !== false && !!cfg.instructor?.name;
+}
+
+function buildTocItems(sections, showInstructor = true) {
   let html = '';
-  html += `<li class="toc-group" data-section="instructor">
+  if (showInstructor) {
+    html += `<li class="toc-group" data-section="instructor">
       <a href="#instructor" class="toc-group-title">
         <span class="toc-num">\u{1F464}</span> 講師簡介
       </a>
       <ul class="toc-sub"></ul>
     </li>\n`;
+  }
 
   for (const sec of sections) {
     const navLabel = sec.label.replace(/[：:].*/, '').trim();
@@ -684,6 +690,8 @@ function buildTocItems(sections) {
 }
 
 function buildInstructor(cfg) {
+  if (!hasInstructor(cfg)) return '';
+
   const inst = cfg.instructor || {};
   const placeholderHtml = '<div class="instructor-avatar-placeholder">\u{1F464}</div>';
   const onerrorHtml = placeholderHtml.replace(/"/g, '&quot;').replace(/'/g, "\\'");
@@ -1097,15 +1105,21 @@ function build(courseDir) {
     `<a href="${esc(n.href)}">${esc(n.text)}</a>`
   ).join('\n    ');
 
-  const sectionIds = ['instructor', ...sections.map(s => s.id)];
-  const allAnchorIds = ['instructor'];
+  const showInstructor = hasInstructor(cfg);
+  const sectionIds = [
+    ...(showInstructor ? ['instructor'] : []),
+    ...sections.map(s => s.id),
+  ];
+  const allAnchorIds = showInstructor ? ['instructor'] : [];
   for (const sec of sections) {
     allAnchorIds.push(sec.id);
     for (const sub of sec.subs) allAnchorIds.push(sub.id);
   }
 
   const instructorName = cfg.instructor?.name || '';
-  const heroAuthor = `${instructorName} — ${cfg.instructor?.tagline || ''}`;
+  const heroAuthor = instructorName
+    ? [instructorName, cfg.instructor?.tagline].filter(Boolean).join(' — ')
+    : '';
   const sidebarBrand = (cfg.page?.title || '').replace(/\s*[—–-]\s*/, '<br>');
 
   let html = templateRaw;
@@ -1145,7 +1159,7 @@ function build(courseDir) {
     '{{OG_URL}}': og.url || '',
     '{{OG_SITE_NAME}}': esc(og.siteName),
     '{{SIDEBAR_BRAND}}': sidebarBrand,
-    '{{TOC_ITEMS}}': buildTocItems(sections),
+    '{{TOC_ITEMS}}': buildTocItems(sections, showInstructor),
     '{{HERO_BADGE}}': cfg.page?.badge || '',
     '{{HERO_TITLE}}': raw(cfg.page?.hero_title || cfg.page?.title || ''),
     '{{HERO_SUBTITLE}}': esc(cfg.page?.subtitle || ''),
